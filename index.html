@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Agent Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <header>
+        <h1>Field Agent Hub</h1>
+        <span id="sync-status">🟢 Online</span>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Dashboard</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <span>Current Month Collected</span>
+                    <h3 id="total-collected">₹0</h3>
+                </div>
+                <div class="stat-box warning">
+                    <span>Total Pending Dues</span>
+                    <h3 id="total-pending">₹0</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>New Billing Entry</h2>
+            <form id="billing-form">
+                <select id="agent-id" required>
+                    <option value="" disabled selected>Select Agent ID</option>
+                    <option value="Agent-1">Agent 1</option>
+                    <option value="Agent-2">Agent 2</option>
+                    <option value="Agent-3">Agent 3</option>
+                    <option value="Agent-4">Agent 4</option>
+                </select>
+
+                <input type="text" id="cust-name" placeholder="Customer Name" required>
+                <input type="text" id="cust-id" placeholder="Customer ID" required>
+                <input type="tel" id="cust-phone" placeholder="Phone Number" required>
+
+                <div class="flex-group">
+                    <input type="number" id="current-bill" placeholder="Current Month Bill" required>
+                    <input type="number" id="last-due" placeholder="Last Month Due" required>
+                </div>
+                <input type="number" id="total-amount" placeholder="Total Amount" readonly>
+
+                <div class="radio-group">
+                    <strong>Status:</strong>
+                    <label><input type="radio" name="pay-status" value="Paid" required> Paid</label>
+                    <label><input type="radio" name="pay-status" value="Pending"> Pending</label>
+                </div>
+
+                <div class="radio-group">
+                    <strong>Method:</strong>
+                    <label><input type="radio" name="pay-method" value="Online" required> Online</label>
+                    <label><input type="radio" name="pay-method" value="Cash"> Cash</label>
+                </div>
+
+                <button type="submit" class="btn-primary">Submit Record</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Log Complaint</h2>
+            <form id="complaint-form">
+                <input type="text" id="comp-cust-id" placeholder="Customer ID" required>
+                <select id="comp-reason" required>
+                    <option value="" disabled selected>Select Issue</option>
+                    <option value="Dish not coming/No signal">Dish not coming/No signal</option>
+                    <option value="Fiber cable cut">Fiber cable cut</option>
+                    <option value="Router configuration issue">Router configuration issue</option>
+                    <option value="Slow speed">Slow speed</option>
+                    <option value="Red light blinking on router">Red light blinking on router</option>
+                    <option value="Wi-Fi password reset">Wi-Fi password reset</option>
+                    <option value="Frequent disconnections">Frequent disconnections</option>
+                    <option value="Connector damaged">Connector damaged</option>
+                    <option value="Shifting location">Shifting location</option>
+                    <option value="Power adapter failure">Power adapter failure</option>
+                </select>
+
+                <div class="radio-group">
+                    <strong>Status:</strong>
+                    <label><input type="radio" name="comp-status" value="Open" required checked> Open</label>
+                    <label><input type="radio" name="comp-status" value="Resolved"> Resolved</label>
+                </div>
+
+                <button type="submit" class="btn-secondary">Log Complaint</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
